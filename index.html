@@ -235,9 +235,10 @@
     async function loadFromSupabase() {
       if (!sb) { renderApp(); return; }
       try {
-        const [sch, prof, n, a, ag, ga, tc, cls, st, pp] = await Promise.all([
+        const [sch, prof, setRes, n, a, ag, ga, tc, cls, st, pp] = await Promise.all([
           sb.from('schools').select('*').eq('id', DEFAULT_SCHOOL_ID).single(),
           sb.from('school_profiles').select('*').eq('school_id', DEFAULT_SCHOOL_ID).single(),
+          sb.from('settings').select('setting_key,setting_value').eq('school_id', DEFAULT_SCHOOL_ID),
           sb.from('news').select('*').order('id', { ascending:false }),
           sb.from('announcements').select('*').order('id', { ascending:false }),
           sb.from('agendas').select('*').order('event_date', { ascending:true }),
@@ -249,6 +250,15 @@
         ]);
         if (sch.data) db.school = { ...db.school, ...sch.data };
         if (prof.data) db.school_profiles = { ...db.school_profiles, ...prof.data };
+        if (setRes.data?.length) {
+          const map = Object.fromEntries(setRes.data.map(r => [r.setting_key, r.setting_value]));
+          if (map.student_male !== undefined || map.student_female !== undefined) {
+            db.student_stats = {
+              male: parseInt(map.student_male, 10) || 0,
+              female: parseInt(map.student_female, 10) || 0
+            };
+          }
+        }
         if (n.data?.length) db.news = n.data;
         if (a.data?.length) db.announcements = a.data;
         if (ag.data?.length) db.agendas = ag.data;
