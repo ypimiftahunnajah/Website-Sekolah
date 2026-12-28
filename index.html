@@ -257,7 +257,9 @@
         if (cls.data?.length) db.classes = cls.data;
         if (st.data?.length) db.students = st.data;
         if (pp.data?.length) db.ppdb_applicants = pp.data;
-      } catch (e) {}
+      } catch (e) {
+        showToast('Gagal memuat data dari Supabase: ' + (e.message || e), 'danger');
+      }
       renderApp();
     }
 
@@ -576,13 +578,19 @@
         db.school.hero_badge = heroBadge;
         delete payload.hero_badge;
       }
-      if (sb) await sb.from('schools').update(payload).eq('id', DEFAULT_SCHOOL_ID);
-      db.school = { ...db.school, ...payload }; showToast('Identitas sekolah disimpan!'); renderApp();
+      if (sb) {
+        const { error } = await sb.from('schools').update(payload).eq('id', DEFAULT_SCHOOL_ID);
+        if (error) return showToast('Gagal menyimpan ke Supabase: ' + error.message, 'danger');
+      }
+      db.school = { ...db.school, ...payload }; showToast('Identitas sekolah tersimpan ke Supabase!'); renderApp();
     }
     async function saveSchoolProfile(e) {
       e.preventDefault(); const fd = new FormData(e.target); const payload = {}; fd.forEach((v,k)=>{payload[k]=v;});
-      if (sb) await sb.from('school_profiles').upsert({ school_id:DEFAULT_SCHOOL_ID, ...payload });
-      db.school_profiles = { ...db.school_profiles, ...payload }; showToast('Sejarah, Visi & Misi disimpan!'); renderApp();
+      if (sb) {
+        const { error } = await sb.from('school_profiles').upsert({ school_id:DEFAULT_SCHOOL_ID, ...payload }, { onConflict: 'school_id' });
+        if (error) return showToast('Gagal menyimpan profil ke Supabase: ' + error.message, 'danger');
+      }
+      db.school_profiles = { ...db.school_profiles, ...payload }; showToast('Sejarah, Visi & Misi tersimpan ke Supabase!'); renderApp();
     }
     function openNewsForm(id=null) {
       const ex = id ? db.news.find(x=>x.id===id) : {};
@@ -591,9 +599,12 @@
     async function saveNews(e, id) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, title:fd.get('title'), category:fd.get('category'), published_at:fd.get('published_at'), summary:fd.get('summary'), content:fd.get('content'), status:'Published' };
-      if (sb) { if (id) await sb.from('news').update(payload).eq('id', id); else await sb.from('news').insert(payload); }
+      if (sb) {
+        const { error } = id ? await sb.from('news').update(payload).eq('id', id) : await sb.from('news').insert(payload);
+        if (error) return showToast('Gagal menyimpan berita: ' + error.message, 'danger');
+      }
       if (id) { const i=db.news.findIndex(x=>x.id===id); if(i>-1) db.news[i]={...db.news[i],...payload}; } else db.news.unshift({ id:Date.now(), ...payload });
-      hideModal(); showToast('Berita tersimpan!'); renderApp();
+      hideModal(); showToast('Berita tersimpan ke Supabase!'); renderApp();
     }
     function openAnnouncementForm(id=null) {
       const ex = id ? db.announcements.find(x=>x.id===id) : {};
@@ -602,9 +613,12 @@
     async function saveAnnouncement(e, id) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, title:fd.get('title'), category:fd.get('category'), published_at:fd.get('published_at'), content:fd.get('content') };
-      if (sb) { if (id) await sb.from('announcements').update(payload).eq('id', id); else await sb.from('announcements').insert(payload); }
+      if (sb) {
+        const { error } = id ? await sb.from('announcements').update(payload).eq('id', id) : await sb.from('announcements').insert(payload);
+        if (error) return showToast('Gagal menyimpan pengumuman: ' + error.message, 'danger');
+      }
       if (id) { const i=db.announcements.findIndex(x=>x.id===id); if(i>-1) db.announcements[i]={...db.announcements[i],...payload}; } else db.announcements.unshift({ id:Date.now(), ...payload });
-      hideModal(); showToast('Pengumuman tersimpan!'); renderApp();
+      hideModal(); showToast('Pengumuman tersimpan ke Supabase!'); renderApp();
     }
     function openAgendaForm(id=null) {
       const ex = id ? db.agendas.find(x=>x.id===id) : {};
@@ -613,9 +627,12 @@
     async function saveAgenda(e, id) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, title:fd.get('title'), event_date:fd.get('event_date'), location:fd.get('location'), description:fd.get('description') };
-      if (sb) { if (id) await sb.from('agendas').update(payload).eq('id', id); else await sb.from('agendas').insert(payload); }
+      if (sb) {
+        const { error } = id ? await sb.from('agendas').update(payload).eq('id', id) : await sb.from('agendas').insert(payload);
+        if (error) return showToast('Gagal menyimpan agenda: ' + error.message, 'danger');
+      }
       if (id) { const i=db.agendas.findIndex(x=>x.id===id); if(i>-1) db.agendas[i]={...db.agendas[i],...payload}; } else db.agendas.unshift({ id:Date.now(), ...payload });
-      hideModal(); showToast('Agenda tersimpan!'); renderApp();
+      hideModal(); showToast('Agenda tersimpan ke Supabase!'); renderApp();
     }
     function openTeacherForm(id=null) {
       const ex = id ? db.teachers.find(x=>x.id===id) : {};
@@ -624,9 +641,12 @@
     async function saveTeacher(e, id) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, nip:fd.get('nip'), name:fd.get('name'), subject:fd.get('subject'), status:fd.get('status') };
-      if (sb) { if (id) await sb.from('teachers').update(payload).eq('id', id); else await sb.from('teachers').insert(payload); }
+      if (sb) {
+        const { error } = id ? await sb.from('teachers').update(payload).eq('id', id) : await sb.from('teachers').insert(payload);
+        if (error) return showToast('Gagal menyimpan data guru: ' + error.message, 'danger');
+      }
       if (id) { const i=db.teachers.findIndex(x=>x.id===id); if(i>-1) db.teachers[i]={...db.teachers[i],...payload}; } else db.teachers.unshift({ id:Date.now(), ...payload });
-      hideModal(); showToast('Data guru tersimpan!'); renderApp();
+      hideModal(); showToast('Data guru tersimpan ke Supabase!'); renderApp();
     }
     function openClassForm(id=null) {
       const ex = id ? db.classes.find(x=>x.id===id) : {};
@@ -635,15 +655,41 @@
     async function saveClass(e, id) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, name:fd.get('name'), grade:fd.get('grade'), homeroom:fd.get('homeroom'), capacity:parseInt(fd.get('capacity'),10)||36, student_count:parseInt(fd.get('student_count'),10)||0 };
-      if (sb) { if (id) await sb.from('classes').update(payload).eq('id', id); else await sb.from('classes').insert(payload); }
+      if (sb) {
+        const { error } = id ? await sb.from('classes').update(payload).eq('id', id) : await sb.from('classes').insert(payload);
+        if (error) return showToast('Gagal menyimpan data kelas/rombel: ' + error.message, 'danger');
+      }
       if (id) { const i=db.classes.findIndex(x=>x.id===id); if(i>-1) db.classes[i]={...db.classes[i],...payload}; } else db.classes.unshift({ id:Date.now(), ...payload });
-      hideModal(); showToast('Data kelas tersimpan!'); renderApp();
+      hideModal(); showToast('Data kelas/rombel tersimpan ke Supabase!'); renderApp();
     }
-    function saveStudentCounts(e) {
+    async function saveStudentCounts(e) {
       e.preventDefault(); const fd = new FormData(e.target);
-      db.student_stats = { male: parseInt(fd.get('male'), 10) || 0, female: parseInt(fd.get('female'), 10) || 0 };
-      db.classes.forEach((c, i) => { c.student_count = parseInt(fd.get(`class_${i}`), 10) || 0; });
-      showToast('Jumlah siswa berhasil diperbarui!'); renderApp();
+      const male = parseInt(fd.get('male'), 10) || 0;
+      const female = parseInt(fd.get('female'), 10) || 0;
+      db.student_stats = { male, female };
+
+      if (sb) {
+        const { error: setErr } = await sb.from('settings').upsert(
+          [
+            { school_id: DEFAULT_SCHOOL_ID, setting_key: 'student_male', setting_value: String(male) },
+            { school_id: DEFAULT_SCHOOL_ID, setting_key: 'student_female', setting_value: String(female) }
+          ],
+          { onConflict: 'school_id,setting_key' }
+        );
+        if (setErr) return showToast('Gagal menyimpan jumlah siswa ke Supabase: ' + setErr.message, 'danger');
+      }
+
+      for (let i = 0; i < db.classes.length; i++) {
+        const c = db.classes[i];
+        const count = parseInt(fd.get(`class_${i}`), 10) || 0;
+        c.student_count = count;
+        if (sb && c.id) {
+          const { error: clsErr } = await sb.from('classes').update({ student_count: count }).eq('id', c.id);
+          if (clsErr) return showToast(`Gagal menyimpan jumlah kelas ${c.name}: ` + clsErr.message, 'danger');
+        }
+      }
+
+      showToast('Jumlah siswa & rombel tersimpan ke Supabase!'); renderApp();
     }
     function openGalleryForm() {
       showModal('Tambah Foto Galeri', `<form onsubmit="saveGallery(event)"><input class="form-control mb-2" name="title" placeholder="Judul Album/Foto" required /><input type="file" accept="image/*" class="form-control form-control-sm mb-2" onchange="handleImgUpload(event, 'galUrl')" /><input class="form-control form-control-sm mb-3" id="galUrl" name="cover_url" placeholder="Atau URL gambar" /><button class="btn btn-primary w-100 fw-bold">Simpan Foto</button></form>`, '', 'modal-md');
@@ -651,17 +697,26 @@
     async function saveGallery(e) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, title:fd.get('title'), cover_url:fd.get('cover_url')||'', photo_count:1, event_date:new Date().toISOString().slice(0,10) };
-      if (sb) await sb.from('galleries').insert(payload);
+      if (sb) {
+        const { error } = await sb.from('galleries').insert(payload);
+        if (error) return showToast('Gagal menyimpan foto: ' + error.message, 'danger');
+      }
       db.galleries.unshift({ id:Date.now(), color:'#1d4ed8', ...payload });
       hideModal(); showToast('Foto ditambahkan!'); renderApp();
     }
     async function updatePpdbStatus(id, st) {
-      if (sb) await sb.from('ppdb_applicants').update({ status:st }).eq('id', id);
+      if (sb) {
+        const { error } = await sb.from('ppdb_applicants').update({ status:st }).eq('id', id);
+        if (error) return showToast('Gagal memperbarui status PPDB: ' + error.message, 'danger');
+      }
       const a = db.ppdb_applicants.find(x=>x.id===id); if (a) a.status=st;
       showToast('Status PPDB diperbarui!');
     }
     async function deleteRow(table, id) {
-      if (sb) await sb.from(table).delete().eq('id', id);
+      if (sb) {
+        const { error } = await sb.from(table).delete().eq('id', id);
+        if (error) return showToast('Gagal menghapus data: ' + error.message, 'danger');
+      }
       db[table] = db[table].filter(x => x.id !== id);
       showToast('Data berhasil dihapus.', 'warning'); renderApp();
     }
