@@ -79,8 +79,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     // ====== KONFIGURASI SUPABASE (Ganti dengan kredensial proyek Anda) ======
-    const SUPABASE_URL = 'https://GANTI-PROJECT-ID.supabase.co';
-    const SUPABASE_ANON_KEY = 'GANTI-DENGAN-ANON-PUBLIC-KEY-ANDA';
+    const SUPABASE_URL = 'https://qaxzsoukbxumokfojvvx.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_ylESFdKzgve-wCLTjvi2YA_ovLz30tt';
     const DEFAULT_SCHOOL_ID = '00000000-0000-0000-0000-000000000001';
     const isSupabaseConfigured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('GANTI-PROJECT-ID') && !SUPABASE_ANON_KEY.includes('GANTI-DENGAN-ANON');
     const sb = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
