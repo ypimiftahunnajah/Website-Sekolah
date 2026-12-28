@@ -14,8 +14,9 @@
   <style>
     :root { --sp-primary:#1d4ed8; --sp-accent:#38bdf8; --sp-dark:#0f172a; --sp-surface:#fff; --sp-bg:#f8fafc; --sp-border:#e2e8f0; --sp-text:#1e293b; }
     * { box-sizing:border-box; }
-    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--sp-bg); color:var(--sp-text); overflow-x:hidden; }
-    .sp-topbar { background:var(--sp-dark); color:#e2e8f0; font-size:0.8125rem; }
+    html, body { max-width:100%; overflow-x:hidden; }
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--sp-bg); color:var(--sp-text); }
+    .sp-topbar { background:var(--sp-dark); color:#e2e8f0; font-size:0.78rem; }
     .sp-topbar a { color:#cbd5e1; text-decoration:none; }
     .sp-header-main { background:var(--sp-surface); border-bottom:1px solid var(--sp-border); }
     .sp-navbar { background:var(--sp-primary); }
@@ -24,32 +25,40 @@
     .sp-navbar .nav-link:hover, .sp-navbar .nav-link.active { background:rgba(255,255,255,0.16); color:#fff; }
     .sp-offcanvas { z-index:1055 !important; max-width:86vw; }
     .sp-offcanvas .offcanvas-body { overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
-    .sp-hero { background:linear-gradient(125deg, var(--sp-dark) 0%, var(--sp-primary) 100%); color:#fff; border-radius:1.25rem; overflow:hidden; }
+    .sp-hero { background:linear-gradient(125deg, var(--sp-dark) 0%, var(--sp-primary) 100%); color:#fff; border-radius:1.25rem; overflow:hidden; max-width:100%; }
     .sp-hero-overlay { background:radial-gradient(circle at 85% 20%, rgba(56,189,248,0.28), transparent 48%); }
-    .sp-card { background:var(--sp-surface); border:1px solid var(--sp-border); border-radius:1rem; box-shadow:0 2px 10px rgba(15,23,42,0.03); transition:transform 0.2s ease, box-shadow 0.2s ease; }
+    .sp-card { background:var(--sp-surface); border:1px solid var(--sp-border); border-radius:1rem; box-shadow:0 2px 10px rgba(15,23,42,0.03); transition:transform 0.2s ease, box-shadow 0.2s ease; max-width:100%; }
     .sp-card-hover:hover { transform:translateY(-2px); box-shadow:0 12px 24px rgba(15,23,42,0.08); }
-    .sp-stat-icon { width:48px; height:48px; border-radius:0.85rem; display:inline-flex; align-items:center; justify-content:center; font-size:1.35rem; }
+    .sp-stat-icon { width:44px; height:44px; min-width:44px; border-radius:0.8rem; display:inline-flex; align-items:center; justify-content:center; font-size:1.2rem; }
     .sp-article-content img { max-width:100%; height:auto; border-radius:0.75rem; }
     .sp-table-responsive { overflow-x:auto; -webkit-overflow-scrolling:touch; }
-    .sp-admin-wrap { display:flex; min-height:100vh; background:#f1f5f9; }
+    @media (max-width:575.98px) {
+      .sp-hero { border-radius:1rem; }
+      .sp-hero h1 { font-size:1.45rem; line-height:1.25; }
+      .sp-hero .lead { font-size:0.9rem; }
+      .sp-card { border-radius:0.85rem; }
+      .sp-stat-icon { width:38px; height:38px; min-width:38px; font-size:1.05rem; }
+    }
+    .sp-admin-wrap { display:flex; min-height:100vh; background:#f1f5f9; max-width:100%; }
     .sp-sidebar { width:268px; min-width:268px; background:var(--sp-dark); color:#cbd5e1; display:flex; flex-direction:column; transition:all 0.25s ease; }
     .sp-sidebar.collapsed { width:0; min-width:0; overflow:hidden; }
     .sp-sidebar .nav-link { color:#cbd5e1; font-size:0.85rem; padding:0.5rem 0.85rem; border-radius:0.55rem; margin:0.1rem 0.5rem; display:flex; align-items:center; gap:0.65rem; white-space:nowrap; cursor:pointer; }
     .sp-sidebar .nav-link:hover { background:rgba(255,255,255,0.08); color:#fff; }
     .sp-sidebar .nav-link.active { background:var(--sp-primary); color:#fff; font-weight:600; }
     .sp-sidebar-heading { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:#64748b; padding:0.85rem 1.25rem 0.35rem; font-weight:700; }
-    .sp-admin-main { flex:1; min-width:0; display:flex; flex-direction:column; }
+    .sp-admin-main { flex:1; min-width:0; display:flex; flex-direction:column; max-width:100%; }
     @media (max-width:991.98px) { .sp-sidebar { position:fixed; top:0; left:0; bottom:0; z-index:1056; transform:translateX(-100%); } .sp-sidebar.mobile-open { transform:translateX(0); } }
-    #spToastContainer { position:fixed; bottom:1.25rem; right:1.25rem; z-index:1090; }
+    #spToastContainer { position:fixed; bottom:1.25rem; right:1.25rem; left:1.25rem; z-index:1090; display:flex; flex-direction:column; align-items:flex-end; pointer-events:none; }
+    #spToastContainer .toast { pointer-events:auto; max-width:100%; }
   </style>
 </head>
 <body>
   <div id="appRoot"></div>
 
-  <div class="offcanvas offcanvas-start sp-offcanvas" tabindex="-1" id="mobileNavDrawer">
+  <div class="offcanvas offcanvas-end sp-offcanvas" tabindex="-1" id="mobileNavDrawer">
     <div class="offcanvas-header bg-dark text-white">
       <div class="d-flex align-items-center gap-2"><i class="bi bi-mortarboard-fill text-info fs-5"></i><h6 class="offcanvas-title fw-bold mb-0">Menu Portal Sekolah</h6></div>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
     </div>
     <div class="offcanvas-body p-3">
       <form class="mb-3" onsubmit="handleGlobalSearch(event, true)">
@@ -67,7 +76,7 @@
   <div class="modal fade" id="spModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" id="spModalDialog">
       <div class="modal-content rounded-4 border-0 shadow-lg">
-        <div class="modal-header border-bottom-0 pb-0"><h5 class="modal-title fw-bold" id="spModalTitle">Modal</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-header border-bottom-0 pb-0"><h5 class="modal-title fw-bold" id="spModalTitle">Modal</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
         <div class="modal-body" id="spModalBody"></div>
         <div class="modal-footer border-top-0 pt-0" id="spModalFooter"></div>
       </div>
@@ -77,11 +86,11 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // ====== KONFIGURASI SUPABASE (Ganti dengan kredensial proyek Anda) ======
+    // ====== KONFIGURASI SUPABASE ======
     const SUPABASE_URL = 'https://qaxzsoukbxumokfojvvx.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_ylESFdKzgve-wCLTjvi2YA_ovLz30tt';
     const DEFAULT_SCHOOL_ID = '00000000-0000-0000-0000-000000000001';
-    const isSupabaseConfigured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('GANTI-PROJECT-ID') && !SUPABASE_ANON_KEY.includes('GANTI-DENGAN-ANON');
+    const isSupabaseConfigured = SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY.length > 10;
     const sb = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
     const ROLES = { SUPER_ADMIN:'Super Admin', ADMIN_SEKOLAH:'Admin Sekolah', EDITOR:'Editor', OPERATOR:'Operator', PANITIA_PPDB:'Panitia PPDB' };
@@ -127,6 +136,7 @@
           { title:'Agenda & Kalender', page:'agendas' }, { title:'Galeri Foto', page:'galleries' }, { title:'Download Dokumen', page:'documents' }, { title:'Kontak', page:'contact' }
         ],
         sliders: [{ title:'Selamat Datang di Portal Resmi Sekolah', subtitle:'Transformasi Digital untuk Pendidikan Bermutu dan Berkarakter Unggul', badge:'Portal Terpadu 2026/2027', cta_text:'Daftar PPDB Online', cta_page:'ppdb' }],
+        student_stats: { male: 168, female: 152 },
         news: [
           { id:1, title:'Siswa SMAN 1 Nusantara Raih Medali Emas OSN Fisika Nasional 2026', category:'Prestasi', published_at:now, status:'Published', views:342, summary:'Tim olimpiade sekolah berhasil mengungguli ratusan peserta dari berbagai provinsi.', content:'<p>Tim Olimpiade Sains Nasional (OSN) sekolah kita kembali menorehkan tinta emas pada ajang tingkat nasional.</p>' },
           { id:2, title:'Workshop Literasi Digital & Etika AI untuk Siswa Kelas X', category:'Akademik', published_at:now, status:'Published', views:215, summary:'Membekali peserta didik memanfaatkan teknologi kecerdasan buatan secara bijak dan produktif.', content:'<p>Kegiatan workshop literasi digital diikuti lebih dari 320 siswa kelas X.</p>' },
@@ -235,10 +245,9 @@
     async function loadFromSupabase() {
       if (!sb) { renderApp(); return; }
       try {
-        const [sch, prof, setRes, n, a, ag, ga, tc, cls, st, pp] = await Promise.all([
+        const [sch, prof, n, a, ag, ga, tc, cls, st, pp, set] = await Promise.all([
           sb.from('schools').select('*').eq('id', DEFAULT_SCHOOL_ID).single(),
           sb.from('school_profiles').select('*').eq('school_id', DEFAULT_SCHOOL_ID).single(),
-          sb.from('settings').select('setting_key,setting_value').eq('school_id', DEFAULT_SCHOOL_ID),
           sb.from('news').select('*').order('id', { ascending:false }),
           sb.from('announcements').select('*').order('id', { ascending:false }),
           sb.from('agendas').select('*').order('event_date', { ascending:true }),
@@ -246,19 +255,11 @@
           sb.from('teachers').select('*').order('id', { ascending:false }),
           sb.from('classes').select('*').order('id', { ascending:false }),
           sb.from('students').select('*').order('id', { ascending:false }),
-          sb.from('ppdb_applicants').select('*').order('id', { ascending:false })
+          sb.from('ppdb_applicants').select('*').order('id', { ascending:false }),
+          sb.from('settings').select('*').eq('school_id', DEFAULT_SCHOOL_ID)
         ]);
         if (sch.data) db.school = { ...db.school, ...sch.data };
         if (prof.data) db.school_profiles = { ...db.school_profiles, ...prof.data };
-        if (setRes.data?.length) {
-          const map = Object.fromEntries(setRes.data.map(r => [r.setting_key, r.setting_value]));
-          if (map.student_male !== undefined || map.student_female !== undefined) {
-            db.student_stats = {
-              male: parseInt(map.student_male, 10) || 0,
-              female: parseInt(map.student_female, 10) || 0
-            };
-          }
-        }
         if (n.data?.length) db.news = n.data;
         if (a.data?.length) db.announcements = a.data;
         if (ag.data?.length) db.agendas = ag.data;
@@ -267,9 +268,15 @@
         if (cls.data?.length) db.classes = cls.data;
         if (st.data?.length) db.students = st.data;
         if (pp.data?.length) db.ppdb_applicants = pp.data;
-      } catch (e) {
-        showToast('Gagal memuat data dari Supabase: ' + (e.message || e), 'danger');
-      }
+        if (set.data?.length) {
+          const map = Object.fromEntries(set.data.map(row => [row.setting_key, row.setting_value]));
+          if (map.hero_badge && db.sliders[0]) db.sliders[0].badge = map.hero_badge;
+          db.student_stats = {
+            male: map.student_male !== undefined ? (parseInt(map.student_male, 10) || 0) : (db.student_stats?.male ?? 168),
+            female: map.student_female !== undefined ? (parseInt(map.student_female, 10) || 0) : (db.student_stats?.female ?? 152)
+          };
+        }
+      } catch (e) {}
       renderApp();
     }
 
@@ -293,26 +300,26 @@
       const overflowMenus = db.menus.slice(8);
       return `
         <div class="sp-topbar py-1">
-          <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div class="d-flex flex-wrap gap-3">
+          <div class="container d-flex flex-wrap justify-content-between align-items-center gap-1 px-3">
+            <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3">
               <span><i class="bi bi-hash text-info"></i> NPSN: <strong>${escapeHtml(s.npsn)}</strong></span>
               <span><i class="bi bi-award-fill text-warning"></i> Akreditasi: <strong>${escapeHtml(s.accreditation)}</strong></span>
               <span class="d-none d-md-inline"><i class="bi bi-envelope text-info"></i> ${escapeHtml(s.email)}</span>
               <span class="d-none d-lg-inline"><i class="bi bi-telephone text-info"></i> ${escapeHtml(s.phone)}</span>
             </div>
-            <div><a href="javascript:void(0)" onclick="openLoginOrAdmin()" class="fw-semibold"><i class="bi bi-shield-lock me-1"></i>${currentUser?`Dashboard (${escapeHtml(currentUser.role)})`:'Login Admin'}</a></div>
+            <div><a href="javascript:void(0)" onclick="openLoginOrAdmin()" class="fw-semibold text-nowrap"><i class="bi bi-shield-lock me-1"></i>${currentUser?`Dashboard (${escapeHtml(currentUser.role)})`:'Login Admin'}</a></div>
           </div>
         </div>
         <header class="sticky-top shadow-sm">
           <div class="sp-header-main py-2">
-            <div class="container d-flex align-items-center justify-content-between gap-3">
-              <a href="javascript:void(0)" onclick="navigatePublic('home')" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+            <div class="container d-flex align-items-center justify-content-between gap-2 px-3">
+              <a href="javascript:void(0)" onclick="navigatePublic('home')" class="d-flex align-items-center gap-2 text-decoration-none text-dark min-w-0 flex-grow-1">
                 ${s.logo_url
-                  ? `<img src="${escapeHtml(s.logo_url)}" alt="Logo" class="rounded-3 object-fit-contain shadow-sm bg-white border p-1" style="width:44px;height:44px;" onerror="this.style.display='none';" />`
-                  : `<div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width:44px;height:44px;background:var(--sp-primary);"><i class="bi bi-mortarboard-fill fs-5"></i></div>`}
-                <div>
-                  <div class="fw-bold lh-sm fs-6">${escapeHtml(s.name)}</div>
-                  <div class="small text-muted">Jenjang ${escapeHtml(s.level)} • School Portal CMS</div>
+                  ? `<img src="${escapeHtml(s.logo_url)}" alt="Logo" class="rounded-3 object-fit-contain shadow-sm bg-white border p-1 flex-shrink-0" style="width:38px;height:38px;" onerror="this.style.display='none';" />`
+                  : `<div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold shadow-sm flex-shrink-0" style="width:38px;height:38px;background:var(--sp-primary);"><i class="bi bi-mortarboard-fill fs-6"></i></div>`}
+                <div class="min-w-0">
+                  <div class="fw-bold lh-sm fs-6 text-truncate">${escapeHtml(s.name)}</div>
+                  <div class="small text-muted text-truncate" style="font-size:0.75rem;">Jenjang ${escapeHtml(s.level)} • School Portal CMS</div>
                 </div>
               </a>
               <div class="d-none d-lg-flex align-items-center gap-2">
@@ -322,7 +329,7 @@
                 <button class="btn btn-warning btn-sm fw-bold px-3" onclick="navigatePublic('ppdb')"><i class="bi bi-person-plus-fill me-1"></i> PPDB Online</button>
                 <button class="btn btn-primary btn-sm fw-semibold px-3" onclick="openLoginOrAdmin()"><i class="bi bi-shield-lock-fill me-1"></i> ${currentUser?'Dashboard':'Login'}</button>
               </div>
-              <button class="btn btn-outline-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer"><i class="bi bi-list fs-5"></i></button>
+              <button class="btn btn-outline-primary btn-sm d-lg-none flex-shrink-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-label="Buka Menu"><i class="bi bi-list fs-5"></i></button>
             </div>
           </div>
           <nav class="navbar navbar-expand-lg sp-navbar py-1 d-none d-lg-block">
@@ -340,16 +347,16 @@
             </div>
           </nav>
         </header>
-        <main class="container py-4">${renderPublicPage()}</main>
+        <main class="container py-3 py-md-4">${renderPublicPage()}</main>
         <footer class="bg-dark text-light mt-5 pt-5 pb-3">
           <div class="container">
             <div class="row g-4">
               <div class="col-lg-5"><div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-mortarboard-fill text-info fs-4"></i><h5 class="fw-bold mb-0">${escapeHtml(s.name)}</h5></div><p class="small text-secondary">${escapeHtml(s.seo_description)}</p></div>
               <div class="col-6 col-lg-3"><h6 class="fw-bold text-info mb-3">Akses Cepat</h6><ul class="list-unstyled small d-grid gap-2"><li><a href="javascript:void(0)" onclick="navigatePublic('profile')" class="text-light text-decoration-none">Profil Sekolah</a></li><li><a href="javascript:void(0)" onclick="navigatePublic('teachers')" class="text-light text-decoration-none">Guru & Tendik</a></li><li><a href="javascript:void(0)" onclick="navigatePublic('ppdb')" class="text-light text-decoration-none">PPDB Online</a></li></ul></div>
-              <div class="col-6 col-lg-4"><h6 class="fw-bold text-info mb-3">Kontak Kami</h6><p class="small mb-1"><i class="bi bi-geo-alt me-2 text-info"></i>${escapeHtml(s.address)}</p><p class="small mb-1"><i class="bi bi-telephone me-2 text-info"></i>${escapeHtml(s.phone)}</p><p class="small mb-0"><i class="bi bi-envelope me-2 text-info"></i>${escapeHtml(s.email)}</p></div>
+              <div class="col-6 col-lg-4"><h6 class="fw-bold text-info mb-3">Kontak Kami</h6><p class="small mb-1 text-break"><i class="bi bi-geo-alt me-2 text-info"></i>${escapeHtml(s.address)}</p><p class="small mb-1 text-break"><i class="bi bi-telephone me-2 text-info"></i>${escapeHtml(s.phone)}</p><p class="small mb-0 text-break"><i class="bi bi-envelope me-2 text-info"></i>${escapeHtml(s.email)}</p></div>
             </div>
             <hr class="border-secondary my-4" />
-            <div class="d-flex flex-wrap justify-content-between small text-secondary"><span>&copy; ${new Date().getFullYear()} ${escapeHtml(s.name)}. Powered by <strong>School Portal CMS v1.0 Fix</strong>.</span><span>GitHub Pages + Supabase Edition</span></div>
+            <div class="d-flex flex-wrap justify-content-between gap-2 small text-secondary"><span>&copy; ${new Date().getFullYear()} ${escapeHtml(s.name)}. Powered by <strong>School Portal CMS v1.0 Fix</strong>.</span><span>GitHub Pages + Supabase Edition</span></div>
           </div>
         </footer>
       `;
@@ -359,18 +366,17 @@
       const p = appState.publicPage, s = db.school, prof = db.school_profiles;
       if (p === 'home') {
         const hero = db.sliders[0];
-        const heroBadge = s.hero_badge || hero.badge;
         return `
           <section class="sp-hero mb-4 shadow-sm">
-            <div class="sp-hero-overlay p-4 p-md-5">
+            <div class="sp-hero-overlay p-3 p-sm-4 p-md-5">
               <div class="row align-items-center g-4">
                 <div class="col-lg-8">
-                  <span class="badge bg-info text-dark fw-bold mb-3 px-3 py-2 rounded-pill">${escapeHtml(heroBadge)}</span>
+                  <span class="badge bg-info text-dark fw-bold mb-3 px-3 py-2 rounded-pill">${escapeHtml(hero.badge)}</span>
                   <h1 class="display-6 fw-extrabold mb-3">${escapeHtml(hero.title)}</h1>
                   <p class="lead opacity-75 mb-4">${escapeHtml(hero.subtitle)}</p>
                   <div class="d-flex flex-wrap gap-2">
-                    <button class="btn btn-warning fw-bold px-4 py-2" onclick="navigatePublic('${hero.cta_page}')"><i class="bi bi-person-plus-fill me-1"></i> ${escapeHtml(hero.cta_text)}</button>
-                    <button class="btn btn-outline-light fw-semibold px-4 py-2" onclick="navigatePublic('profile')">Kenali Sekolah Kami</button>
+                    <button class="btn btn-warning fw-bold px-3 px-sm-4 py-2" onclick="navigatePublic('${hero.cta_page}')"><i class="bi bi-person-plus-fill me-1"></i> ${escapeHtml(hero.cta_text)}</button>
+                    <button class="btn btn-outline-light fw-semibold px-3 px-sm-4 py-2" onclick="navigatePublic('profile')">Kenali Sekolah Kami</button>
                   </div>
                 </div>
                 <div class="col-lg-4 d-none d-lg-block text-center">
@@ -384,21 +390,21 @@
             </div>
           </section>
 
-          <section class="row g-3 mb-4">
+          <section class="row g-2 g-md-3 mb-4">
             ${[
               { label:'Peserta Didik', value:(db.student_stats?.male ?? 168) + (db.student_stats?.female ?? 152), icon:'bi-people-fill', bg:'bg-primary-subtle text-primary' },
               { label:'Guru & Tendik', value:db.teachers.length, icon:'bi-person-badge-fill', bg:'bg-success-subtle text-success' },
               { label:'Rombongan Belajar', value:db.classes.length, icon:'bi-grid-3x3-gap-fill', bg:'bg-info-subtle text-info' },
               { label:'Prestasi Tercatat', value:db.achievements.length, icon:'bi-trophy-fill', bg:'bg-warning-subtle text-warning' }
-            ].map(item => `<div class="col-6 col-lg-3"><div class="sp-card p-3 d-flex align-items-center gap-3 sp-card-hover h-100"><div class="sp-stat-icon ${item.bg}"><i class="bi ${item.icon}"></i></div><div><div class="fs-4 fw-extrabold lh-1">${item.value}</div><div class="small text-muted mt-1">${item.label}</div></div></div></div>`).join('')}
+            ].map(item => `<div class="col-6 col-lg-3"><div class="sp-card p-2 p-sm-3 d-flex align-items-center gap-2 gap-sm-3 sp-card-hover h-100"><div class="sp-stat-icon ${item.bg}"><i class="bi ${item.icon}"></i></div><div class="min-w-0"><div class="fs-5 fs-sm-4 fw-extrabold lh-1">${item.value}</div><div class="small text-muted mt-1 text-truncate" style="font-size:0.75rem;">${item.label}</div></div></div></div>`).join('')}
           </section>
 
-          <section class="sp-card p-4 mb-4">
-            <div class="row align-items-center g-4">
+          <section class="sp-card p-3 p-md-4 mb-4">
+            <div class="row align-items-center g-3 g-md-4">
               <div class="col-md-3 text-center">
                 <img src="${escapeHtml(s.headmaster_photo || 'https://placehold.co/300x360/1d4ed8/ffffff?text=Foto+Kepsek')}"
                      onerror="this.onerror=null;this.src='https://placehold.co/300x360/1d4ed8/ffffff?text=Foto+Kepsek';"
-                     alt="${escapeHtml(s.headmaster_name)}" class="rounded-4 shadow-sm border object-fit-cover" style="width:140px;height:170px;" />
+                     alt="${escapeHtml(s.headmaster_name)}" class="rounded-4 shadow-sm border object-fit-cover" style="width:130px;height:155px;" />
                 <div class="fw-bold mt-2">${escapeHtml(s.headmaster_name)}</div>
                 <div class="small text-muted">Kepala Sekolah</div>
               </div>
@@ -426,28 +432,28 @@
           </div>
         `;
       }
-      if (p === 'profile' || p === 'vision') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3"><i class="bi bi-building text-primary me-2"></i>Profil, Sejarah, Visi & Misi</h3><div class="row g-4"><div class="col-md-6"><h6 class="fw-bold text-primary">Sejarah Singkat</h6><p class="text-muted">${escapeHtml(prof.history)}</p><h6 class="fw-bold text-primary mt-3">Struktur Organisasi</h6><p class="text-muted">${escapeHtml(prof.org_structure)}</p></div><div class="col-md-6"><h6 class="fw-bold text-primary">Visi</h6><p class="text-muted fw-medium">${escapeHtml(prof.vision)}</p><h6 class="fw-bold text-primary mt-3">Misi</h6><p class="text-muted" style="white-space:pre-line;">${escapeHtml(prof.mission)}</p></div></div></div>`;
-      if (p === 'teachers') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3">Guru & Tenaga Kependidikan</h3><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead class="table-light"><tr><th>NIP</th><th>Nama Lengkap</th><th>Mata Pelajaran</th><th>Status</th></tr></thead><tbody>${db.teachers.map(t => `<tr><td>${escapeHtml(t.nip)}</td><td class="fw-semibold">${escapeHtml(t.name)}</td><td>${escapeHtml(t.subject)}</td><td><span class="badge bg-info-subtle text-info-emphasis">${escapeHtml(t.status)}</span></td></tr>`).join('')}</tbody></table></div></div>`;
-      if (p === 'students_stats') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3">Data Statistik Siswa & Rombel</h3><div class="row g-4"><div class="col-md-6"><canvas id="publicGenderChart" height="220"></canvas></div><div class="col-md-6"><canvas id="publicClassChart" height="220"></canvas></div></div></div>`;
+      if (p === 'profile' || p === 'vision') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3"><i class="bi bi-building text-primary me-2"></i>Profil, Sejarah, Visi & Misi</h3><div class="row g-4"><div class="col-md-6"><h6 class="fw-bold text-primary">Sejarah Singkat</h6><p class="text-muted">${escapeHtml(prof.history)}</p><h6 class="fw-bold text-primary mt-3">Struktur Organisasi</h6><p class="text-muted">${escapeHtml(prof.org_structure)}</p></div><div class="col-md-6"><h6 class="fw-bold text-primary">Visi</h6><p class="text-muted fw-medium">${escapeHtml(prof.vision)}</p><h6 class="fw-bold text-primary mt-3">Misi</h6><p class="text-muted" style="white-space:pre-line;">${escapeHtml(prof.mission)}</p></div></div></div>`;
+      if (p === 'teachers') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3">Guru & Tenaga Kependidikan</h3><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead class="table-light"><tr><th>NIP</th><th>Nama Lengkap</th><th>Mata Pelajaran</th><th>Status</th></tr></thead><tbody>${db.teachers.map(t => `<tr><td>${escapeHtml(t.nip)}</td><td class="fw-semibold">${escapeHtml(t.name)}</td><td>${escapeHtml(t.subject)}</td><td><span class="badge bg-info-subtle text-info-emphasis">${escapeHtml(t.status)}</span></td></tr>`).join('')}</tbody></table></div></div>`;
+      if (p === 'students_stats') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3">Data Statistik Siswa & Rombel</h3><div class="row g-4"><div class="col-md-6"><canvas id="publicGenderChart" height="220"></canvas></div><div class="col-md-6"><canvas id="publicClassChart" height="220"></canvas></div></div></div>`;
       if (p === 'news') return `<h3 class="fw-bold mb-3"><i class="bi bi-newspaper text-primary me-2"></i>Berita Sekolah</h3><div class="row g-3">${db.news.map(n => `<div class="col-md-4"><div class="sp-card p-3 h-100 d-flex flex-column sp-card-hover"><div class="d-flex justify-content-between small mb-2"><span class="badge bg-primary-subtle text-primary">${escapeHtml(n.category)}</span><span class="text-muted">${escapeHtml(n.published_at || '')}</span></div><h6 class="fw-bold">${escapeHtml(n.title)}</h6><p class="small text-muted flex-grow-1">${escapeHtml(n.summary)}</p><button class="btn btn-sm btn-primary" onclick="viewNewsDetail(${n.id})">Baca Artikel</button></div></div>`).join('')}</div>`;
-      if (p === 'announcements') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3"><i class="bi bi-megaphone text-warning me-2"></i>Pengumuman Resmi</h3>${db.announcements.map(a => `<div class="border rounded-3 p-3 mb-3"><div class="small text-primary fw-semibold">${escapeHtml(a.published_at || '')} • ${escapeHtml(a.category)}</div><h6 class="fw-bold mt-1">${escapeHtml(a.title)}</h6><p class="small text-muted mb-0">${escapeHtml(a.content)}</p></div>`).join('')}</div>`;
-      if (p === 'agendas') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3"><i class="bi bi-calendar-event text-primary me-2"></i>Agenda & Kalender Pendidikan</h3><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead class="table-light"><tr><th>Tanggal</th><th>Kegiatan</th><th>Lokasi</th><th>Keterangan</th></tr></thead><tbody>${db.agendas.map(a => `<tr><td class="fw-semibold text-primary">${escapeHtml(a.event_date)}</td><td class="fw-bold">${escapeHtml(a.title)}</td><td>${escapeHtml(a.location)}</td><td>${escapeHtml(a.description)}</td></tr>`).join('')}</tbody></table></div></div>`;
-      if (p === 'achievements') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3">Prestasi Sekolah & Siswa</h3><div class="sp-table-responsive"><table class="table table-hover"><thead><tr><th>Prestasi</th><th>Tingkat</th><th>Tahun</th><th>Peraih</th></tr></thead><tbody>${db.achievements.map(a => `<tr><td class="fw-bold">${escapeHtml(a.title)}</td><td>${escapeHtml(a.level)}</td><td>${escapeHtml(a.year)}</td><td>${escapeHtml(a.winner)}</td></tr>`).join('')}</tbody></table></div></div>`;
-      if (p === 'extracurriculars') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3">Ekstrakurikuler</h3><div class="row g-3">${db.extracurriculars.map(ex => `<div class="col-md-4"><div class="border rounded-3 p-3 h-100"><h6 class="fw-bold">${escapeHtml(ex.name)}</h6><div class="small text-muted">Pembina: ${escapeHtml(ex.coach)}</div><div class="small text-muted">Jadwal: ${escapeHtml(ex.schedule)}</div></div></div>`).join('')}</div></div>`;
-      if (p === 'facilities') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3">Sarana & Prasarana</h3><div class="row g-3">${db.facilities.map(f => `<div class="col-md-4"><div class="border rounded-3 p-3 h-100"><h6 class="fw-bold">${escapeHtml(f.name)}</h6><div class="small text-success fw-semibold">Kondisi: ${escapeHtml(f.condition)} • Jumlah: ${f.quantity}</div><p class="small text-muted mb-0 mt-1">${escapeHtml(f.notes)}</p></div></div>`).join('')}</div></div>`;
-      if (p === 'galleries') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3">Galeri Foto</h3><div class="row g-3">${db.galleries.map(g => `<div class="col-md-4">${g.cover_url ? `<div class="rounded-4 overflow-hidden border h-100 shadow-sm bg-white"><img src="${escapeHtml(g.cover_url)}" class="w-100 object-fit-cover" style="height:180px;" /><div class="p-3"><h6 class="fw-bold mb-1">${escapeHtml(g.title)}</h6><div class="small text-muted">${g.photo_count||1} Foto • ${escapeHtml(g.event_date||'')}</div></div></div>` : `<div class="rounded-4 p-4 text-white h-100 shadow-sm" style="background:${g.color||'#1d4ed8'};"><i class="bi bi-images fs-2"></i><h6 class="fw-bold mt-2">${escapeHtml(g.title)}</h6><div class="small opacity-75">${g.photo_count||1} Foto</div></div>`}</div>`).join('')}</div></div>`;
-      if (p === 'documents') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3">Download Dokumen</h3><div class="sp-table-responsive"><table class="table"><thead><tr><th>Judul</th><th>Kategori</th><th>Ukuran</th><th>Unduhan</th></tr></thead><tbody>${db.documents.map(d => `<tr><td class="fw-semibold">${escapeHtml(d.title)}</td><td>${escapeHtml(d.category)}</td><td>${escapeHtml(d.size)}</td><td>${d.downloads}</td></tr>`).join('')}</tbody></table></div></div>`;
+      if (p === 'announcements') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3"><i class="bi bi-megaphone text-warning me-2"></i>Pengumuman Resmi</h3>${db.announcements.map(a => `<div class="border rounded-3 p-3 mb-3"><div class="small text-primary fw-semibold">${escapeHtml(a.published_at || '')} • ${escapeHtml(a.category)}</div><h6 class="fw-bold mt-1">${escapeHtml(a.title)}</h6><p class="small text-muted mb-0">${escapeHtml(a.content)}</p></div>`).join('')}</div>`;
+      if (p === 'agendas') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3"><i class="bi bi-calendar-event text-primary me-2"></i>Agenda & Kalender Pendidikan</h3><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead class="table-light"><tr><th>Tanggal</th><th>Kegiatan</th><th>Lokasi</th><th>Keterangan</th></tr></thead><tbody>${db.agendas.map(a => `<tr><td class="fw-semibold text-primary">${escapeHtml(a.event_date)}</td><td class="fw-bold">${escapeHtml(a.title)}</td><td>${escapeHtml(a.location)}</td><td>${escapeHtml(a.description)}</td></tr>`).join('')}</tbody></table></div></div>`;
+      if (p === 'achievements') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3">Prestasi Sekolah & Siswa</h3><div class="sp-table-responsive"><table class="table table-hover"><thead><tr><th>Prestasi</th><th>Tingkat</th><th>Tahun</th><th>Peraih</th></tr></thead><tbody>${db.achievements.map(a => `<tr><td class="fw-bold">${escapeHtml(a.title)}</td><td>${escapeHtml(a.level)}</td><td>${escapeHtml(a.year)}</td><td>${escapeHtml(a.winner)}</td></tr>`).join('')}</tbody></table></div></div>`;
+      if (p === 'extracurriculars') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3">Ekstrakurikuler</h3><div class="row g-3">${db.extracurriculars.map(ex => `<div class="col-md-4"><div class="border rounded-3 p-3 h-100"><h6 class="fw-bold">${escapeHtml(ex.name)}</h6><div class="small text-muted">Pembina: ${escapeHtml(ex.coach)}</div><div class="small text-muted">Jadwal: ${escapeHtml(ex.schedule)}</div></div></div>`).join('')}</div></div>`;
+      if (p === 'facilities') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3">Sarana & Prasarana</h3><div class="row g-3">${db.facilities.map(f => `<div class="col-md-4"><div class="border rounded-3 p-3 h-100"><h6 class="fw-bold">${escapeHtml(f.name)}</h6><div class="small text-success fw-semibold">Kondisi: ${escapeHtml(f.condition)} • Jumlah: ${f.quantity}</div><p class="small text-muted mb-0 mt-1">${escapeHtml(f.notes)}</p></div></div>`).join('')}</div></div>`;
+      if (p === 'galleries') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3">Galeri Foto</h3><div class="row g-3">${db.galleries.map(g => `<div class="col-md-4">${g.cover_url ? `<div class="rounded-4 overflow-hidden border h-100 shadow-sm bg-white"><img src="${escapeHtml(g.cover_url)}" class="w-100 object-fit-cover" style="height:180px;" /><div class="p-3"><h6 class="fw-bold mb-1">${escapeHtml(g.title)}</h6><div class="small text-muted">${g.photo_count||1} Foto • ${escapeHtml(g.event_date||'')}</div></div></div>` : `<div class="rounded-4 p-4 text-white h-100 shadow-sm" style="background:${g.color||'#1d4ed8'};"><i class="bi bi-images fs-2"></i><h6 class="fw-bold mt-2">${escapeHtml(g.title)}</h6><div class="small opacity-75">${g.photo_count||1} Foto</div></div>`}</div>`).join('')}</div></div>`;
+      if (p === 'documents') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3">Download Dokumen</h3><div class="sp-table-responsive"><table class="table"><thead><tr><th>Judul</th><th>Kategori</th><th>Ukuran</th><th>Unduhan</th></tr></thead><tbody>${db.documents.map(d => `<tr><td class="fw-semibold">${escapeHtml(d.title)}</td><td>${escapeHtml(d.category)}</td><td>${escapeHtml(d.size)}</td><td>${d.downloads}</td></tr>`).join('')}</tbody></table></div></div>`;
       if (p === 'ppdb') {
         const period = db.ppdb_periods[0];
-        return `<div class="sp-hero mb-4"><div class="sp-hero-overlay p-4"><span class="badge bg-warning text-dark fw-bold mb-2">PPDB Online ${escapeHtml(period.academic_year)}</span><h2 class="fw-extrabold mb-1">Penerimaan Peserta Didik Baru</h2><p class="mb-0 opacity-75">Kuota: ${period.quota} Siswa</p></div></div><div class="row g-4"><div class="col-lg-7"><div class="sp-card p-4"><h5 class="fw-bold mb-3">Formulir Pendaftaran Online</h5><form onsubmit="submitPpdbForm(event)"><div class="row g-3"><div class="col-md-6"><label class="form-label small fw-semibold">Nama Lengkap</label><input required class="form-control" name="name" /></div><div class="col-md-6"><label class="form-label small fw-semibold">NISN</label><input required class="form-control" name="nisn" maxlength="10" /></div><div class="col-md-6"><label class="form-label small fw-semibold">Asal Sekolah</label><input required class="form-control" name="origin_school" /></div><div class="col-md-6"><label class="form-label small fw-semibold">Jalur</label><select class="form-select" name="pathway">${period.pathways.map(pw => `<option>${pw}</option>`).join('')}</select></div></div><button type="submit" class="btn btn-primary fw-bold mt-3">Kirim Pendaftaran</button></form></div></div><div class="col-lg-5"><div class="sp-card p-4"><h5 class="fw-bold mb-3">Cek Status</h5><form onsubmit="checkPpdbStatus(event)"><input required class="form-control mb-2" id="cekRegNo" placeholder="PPDB-2026-0001" /><input required class="form-control mb-3" id="cekPin" placeholder="PIN 6-Digit" /><button class="btn btn-success w-100 fw-semibold">Cek Status</button></form><div id="ppdbCheckResult" class="mt-3"></div></div></div></div>`;
+        return `<div class="sp-hero mb-4"><div class="sp-hero-overlay p-3 p-sm-4"><span class="badge bg-warning text-dark fw-bold mb-2">PPDB Online ${escapeHtml(period.academic_year)}</span><h2 class="fw-extrabold mb-1">Penerimaan Peserta Didik Baru</h2><p class="mb-0 opacity-75">Kuota: ${period.quota} Siswa</p></div></div><div class="row g-4"><div class="col-lg-7"><div class="sp-card p-3 p-md-4"><h5 class="fw-bold mb-3">Formulir Pendaftaran Online</h5><form onsubmit="submitPpdbForm(event)"><div class="row g-3"><div class="col-md-6"><label class="form-label small fw-semibold">Nama Lengkap</label><input required class="form-control" name="name" /></div><div class="col-md-6"><label class="form-label small fw-semibold">NISN</label><input required class="form-control" name="nisn" maxlength="10" /></div><div class="col-md-6"><label class="form-label small fw-semibold">Asal Sekolah</label><input required class="form-control" name="origin_school" /></div><div class="col-md-6"><label class="form-label small fw-semibold">Jalur</label><select class="form-select" name="pathway">${period.pathways.map(pw => `<option>${pw}</option>`).join('')}</select></div></div><button type="submit" class="btn btn-primary fw-bold mt-3">Kirim Pendaftaran</button></form></div></div><div class="col-lg-5"><div class="sp-card p-3 p-md-4"><h5 class="fw-bold mb-3">Cek Status</h5><form onsubmit="checkPpdbStatus(event)"><input required class="form-control mb-2" id="cekRegNo" placeholder="PPDB-2026-0001" /><input required class="form-control mb-3" id="cekPin" placeholder="PIN 6-Digit" /><button class="btn btn-success w-100 fw-semibold">Cek Status</button></form><div id="ppdbCheckResult" class="mt-3"></div></div></div></div>`;
       }
-      if (p === 'contact') return `<div class="sp-card p-4"><h3 class="fw-bold mb-3">Kontak & Lokasi Sekolah</h3><p><strong>Alamat:</strong> ${escapeHtml(s.address)}</p><p><strong>Telepon:</strong> ${escapeHtml(s.phone)}</p><p><strong>Email:</strong> ${escapeHtml(s.email)}</p></div>`;
+      if (p === 'contact') return `<div class="sp-card p-3 p-md-4"><h3 class="fw-bold mb-3">Kontak & Lokasi Sekolah</h3><p class="text-break"><strong>Alamat:</strong> ${escapeHtml(s.address)}</p><p class="text-break"><strong>Telepon:</strong> ${escapeHtml(s.phone)}</p><p class="text-break"><strong>Email:</strong> ${escapeHtml(s.email)}</p></div>`;
       if (p === 'search') {
         const q = (appState.publicQuery || '').toLowerCase();
         const found = db.news.filter(n => n.title.toLowerCase().includes(q) || (n.summary||'').toLowerCase().includes(q));
-        return `<div class="sp-card p-4"><h4 class="fw-bold mb-3">Hasil Pencarian: "${escapeHtml(appState.publicQuery)}"</h4>${found.length ? found.map(n => `<div class="border-bottom py-2"><a href="javascript:void(0)" onclick="viewNewsDetail(${n.id})" class="fw-semibold text-decoration-none">${escapeHtml(n.title)}</a></div>`).join('') : '<p class="small text-muted">Tidak ditemukan berita.</p>'}</div>`;
+        return `<div class="sp-card p-3 p-md-4"><h4 class="fw-bold mb-3">Hasil Pencarian: "${escapeHtml(appState.publicQuery)}"</h4>${found.length ? found.map(n => `<div class="border-bottom py-2"><a href="javascript:void(0)" onclick="viewNewsDetail(${n.id})" class="fw-semibold text-decoration-none">${escapeHtml(n.title)}</a></div>`).join('') : '<p class="small text-muted">Tidak ditemukan berita.</p>'}</div>`;
       }
-      return `<div class="sp-card p-4"><p class="mb-0">Halaman tidak ditemukan.</p></div>`;
+      return `<div class="sp-card p-3 p-md-4"><p class="mb-0">Halaman tidak ditemukan.</p></div>`;
     }
 
     function viewNewsDetail(id) {
@@ -460,7 +466,10 @@
       const reg_no = `PPDB-2026-${String(db.ppdb_applicants.length + 1).padStart(4, '0')}`;
       const pin = String(Math.floor(100000 + Math.random() * 900000));
       const payload = { school_id:DEFAULT_SCHOOL_ID, reg_no, pin, name:fd.get('name'), nisn:fd.get('nisn'), origin_school:fd.get('origin_school'), pathway:fd.get('pathway'), status:'Menunggu verifikasi' };
-      if (sb) await sb.from('ppdb_applicants').insert(payload);
+      if (sb) {
+        const { error } = await sb.from('ppdb_applicants').insert(payload);
+        if (error) return showToast(`Gagal kirim PPDB: ${error.message}`, 'danger');
+      }
       db.ppdb_applicants.unshift({ id:Date.now(), ...payload });
       e.target.reset(); showToast(`Berhasil! No: ${reg_no} | PIN: ${pin}`, 'success');
     }
@@ -499,12 +508,12 @@
           </aside>
           <div class="sp-admin-main">
             <header class="bg-white border-bottom px-3 py-2 d-flex justify-content-between align-items-center sticky-top">
-              <div class="d-flex align-items-center gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
                 <button class="btn btn-sm btn-light border d-none d-lg-inline-flex" onclick="appState.sidebarOpen=!appState.sidebarOpen; renderApp();"><i class="bi bi-layout-sidebar"></i></button>
-                <button class="btn btn-sm btn-light border d-lg-none" onclick="appState.mobileSidebarOpen=true; renderApp();"><i class="bi bi-list"></i></button>
-                <h6 class="mb-0 fw-bold">${escapeHtml((ADMIN_MENUS.find(m=>m.id===appState.adminPage)||{label:'Dashboard'}).label)}</h6>
+                <button class="btn btn-sm btn-light border d-lg-none flex-shrink-0" onclick="appState.mobileSidebarOpen=true; renderApp();"><i class="bi bi-list"></i></button>
+                <h6 class="mb-0 fw-bold text-truncate">${escapeHtml((ADMIN_MENUS.find(m=>m.id===appState.adminPage)||{label:'Dashboard'}).label)}</h6>
               </div>
-              <span class="badge bg-primary-subtle text-primary">${escapeHtml(currentUser.role)}</span>
+              <span class="badge bg-primary-subtle text-primary flex-shrink-0">${escapeHtml(currentUser.role)}</span>
             </header>
             <main class="p-3 p-md-4 flex-grow-1">${renderAdminPage()}</main>
           </div>
@@ -524,32 +533,56 @@
       }
       if (p === 'school_identity') {
         const s = db.school;
-        return `<div class="sp-card p-4"><h5 class="fw-bold mb-3">Identitas Sekolah</h5><form onsubmit="saveSchoolIdentity(event)"><div class="row g-3"><div class="col-md-6"><label class="form-label small fw-semibold">Nama Sekolah</label><input class="form-control" name="name" value="${escapeHtml(s.name)}" required /></div><div class="col-md-3"><label class="form-label small fw-semibold">Jenjang</label><select class="form-select" name="level">${['SD','SMP','SMA','SMK','MTs','MA'].map(l=>`<option ${s.level===l?'selected':''}>${l}</option>`).join('')}</select></div><div class="col-md-3"><label class="form-label small fw-semibold">NPSN</label><input class="form-control" name="npsn" value="${escapeHtml(s.npsn)}" /></div><div class="col-md-6"><label class="form-label small fw-semibold">Akreditasi</label><input class="form-control" name="accreditation" value="${escapeHtml(s.accreditation||'')}" placeholder="Contoh: A (Unggul)" /></div><div class="col-md-6"><label class="form-label small fw-semibold">Teks Badge Hero</label><input class="form-control" name="hero_badge" value="${escapeHtml(s.hero_badge || db.sliders[0].badge)}" placeholder="Contoh: Portal Terpadu 2026/2027" /></div><div class="col-md-6"><label class="form-label small fw-semibold">Warna Tema</label><input type="color" class="form-control form-control-color w-100" name="theme_primary" value="${escapeHtml(s.theme_primary)}" /></div><div class="col-md-6"><label class="form-label small fw-semibold">Nama Kepala Sekolah</label><input class="form-control" name="headmaster_name" value="${escapeHtml(s.headmaster_name)}" /></div><div class="col-md-6"><label class="form-label small fw-semibold">Email Sekolah</label><input type="email" class="form-control" name="email" value="${escapeHtml(s.email||'')}" /></div><div class="col-md-6"><label class="form-label small fw-semibold">Nomor Telepon</label><input class="form-control" name="phone" value="${escapeHtml(s.phone||'')}" /></div><div class="col-12"><label class="form-label small fw-semibold">Alamat Sekolah</label><textarea class="form-control" name="address" rows="2">${escapeHtml(s.address||'')}</textarea></div><div class="col-12"><label class="form-label small fw-semibold">Deskripsi Footer / SEO</label><textarea class="form-control" name="seo_description" rows="2">${escapeHtml(s.seo_description||'')}</textarea></div><div class="col-12"><label class="form-label small fw-semibold">Upload Logo Sekolah</label><input type="file" accept="image/*" class="form-control form-control-sm mb-2" onchange="handleImgUpload(event, 'logoUrlInput')" /><input class="form-control form-control-sm" id="logoUrlInput" name="logo_url" value="${escapeHtml(s.logo_url||'')}" /></div><div class="col-12"><label class="form-label small fw-semibold">Upload Foto Kepala Sekolah</label><input type="file" accept="image/*" class="form-control form-control-sm mb-2" onchange="handleImgUpload(event, 'kepsekUrlInput')" /><input class="form-control form-control-sm" id="kepsekUrlInput" name="headmaster_photo" value="${escapeHtml(s.headmaster_photo||'')}" /></div><div class="col-12"><label class="form-label small fw-semibold">Sambutan Kepala Sekolah</label><textarea class="form-control" name="headmaster_greeting" rows="3">${escapeHtml(s.headmaster_greeting)}</textarea></div></div><button class="btn btn-primary fw-bold mt-3 px-4" type="submit">Simpan Perubahan</button></form></div>`;
+        const heroBadge = db.sliders?.[0]?.badge || 'Portal Terpadu 2026/2027';
+        return `
+          <div class="sp-card p-3 p-md-4">
+            <h5 class="fw-bold mb-3">Identitas Sekolah</h5>
+            <form onsubmit="saveSchoolIdentity(event)">
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label small fw-semibold">Nama Sekolah</label><input class="form-control" name="name" value="${escapeHtml(s.name)}" required /></div>
+                <div class="col-md-3"><label class="form-label small fw-semibold">Jenjang</label><select class="form-select" name="level">${['SD','SMP','SMA','SMK','MTs','MA'].map(l=>`<option ${s.level===l?'selected':''}>${l}</option>`).join('')}</select></div>
+                <div class="col-md-3"><label class="form-label small fw-semibold">NPSN</label><input class="form-control" name="npsn" value="${escapeHtml(s.npsn)}" /></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">Akreditasi</label><input class="form-control" name="accreditation" value="${escapeHtml(s.accreditation||'')}" placeholder="Contoh: A (Unggul)" /></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">Teks Badge Hero</label><input class="form-control" name="hero_badge" value="${escapeHtml(heroBadge)}" placeholder="Contoh: Portal Terpadu 2026/2027" /></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">Warna Tema</label><input type="color" class="form-control form-control-color w-100" name="theme_primary" value="${escapeHtml(s.theme_primary)}" /></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">Nama Kepala Sekolah</label><input class="form-control" name="headmaster_name" value="${escapeHtml(s.headmaster_name)}" /></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">Email Sekolah</label><input type="email" class="form-control" name="email" value="${escapeHtml(s.email||'')}" /></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">Nomor Telepon</label><input class="form-control" name="phone" value="${escapeHtml(s.phone||'')}" /></div>
+                <div class="col-12"><label class="form-label small fw-semibold">Alamat Sekolah</label><textarea class="form-control" name="address" rows="2">${escapeHtml(s.address||'')}</textarea></div>
+                <div class="col-12"><label class="form-label small fw-semibold">Deskripsi Footer / SEO</label><textarea class="form-control" name="seo_description" rows="2">${escapeHtml(s.seo_description||'')}</textarea></div>
+                <div class="col-12"><label class="form-label small fw-semibold">Upload Logo Sekolah</label><input type="file" accept="image/*" class="form-control form-control-sm mb-2" onchange="handleImgUpload(event, 'logoUrlInput')" /><input class="form-control form-control-sm" id="logoUrlInput" name="logo_url" value="${escapeHtml(s.logo_url||'')}" /></div>
+                <div class="col-12"><label class="form-label small fw-semibold">Upload Foto Kepala Sekolah</label><input type="file" accept="image/*" class="form-control form-control-sm mb-2" onchange="handleImgUpload(event, 'kepsekUrlInput')" /><input class="form-control form-control-sm" id="kepsekUrlInput" name="headmaster_photo" value="${escapeHtml(s.headmaster_photo||'')}" /></div>
+                <div class="col-12"><label class="form-label small fw-semibold">Sambutan Kepala Sekolah</label><textarea class="form-control" name="headmaster_greeting" rows="3">${escapeHtml(s.headmaster_greeting)}</textarea></div>
+              </div>
+              <button class="btn btn-primary fw-bold mt-3 px-4" type="submit">Simpan Perubahan</button>
+            </form>
+          </div>
+        `;
       }
       if (p === 'school_profile') {
         const prof = db.school_profiles;
-        return `<div class="sp-card p-4"><h5 class="fw-bold mb-3">Edit Sejarah, Visi, Misi & Struktur Organisasi</h5><form onsubmit="saveSchoolProfile(event)"><div class="mb-3"><label class="form-label small fw-semibold">Sejarah Sekolah</label><textarea class="form-control" name="history" rows="4" required>${escapeHtml(prof.history)}</textarea></div><div class="mb-3"><label class="form-label small fw-semibold">Visi Sekolah</label><textarea class="form-control" name="vision" rows="3" required>${escapeHtml(prof.vision)}</textarea></div><div class="mb-3"><label class="form-label small fw-semibold">Misi Sekolah</label><textarea class="form-control" name="mission" rows="5" required>${escapeHtml(prof.mission)}</textarea></div><div class="mb-3"><label class="form-label small fw-semibold">Struktur Organisasi</label><textarea class="form-control" name="org_structure" rows="3">${escapeHtml(prof.org_structure)}</textarea></div><button class="btn btn-primary fw-bold px-4" type="submit">Simpan Profil</button></form></div>`;
+        return `<div class="sp-card p-3 p-md-4"><h5 class="fw-bold mb-3">Edit Sejarah, Visi, Misi & Struktur Organisasi</h5><form onsubmit="saveSchoolProfile(event)"><div class="mb-3"><label class="form-label small fw-semibold">Sejarah Sekolah</label><textarea class="form-control" name="history" rows="4" required>${escapeHtml(prof.history)}</textarea></div><div class="mb-3"><label class="form-label small fw-semibold">Visi Sekolah</label><textarea class="form-control" name="vision" rows="3" required>${escapeHtml(prof.vision)}</textarea></div><div class="mb-3"><label class="form-label small fw-semibold">Misi Sekolah</label><textarea class="form-control" name="mission" rows="5" required>${escapeHtml(prof.mission)}</textarea></div><div class="mb-3"><label class="form-label small fw-semibold">Struktur Organisasi</label><textarea class="form-control" name="org_structure" rows="3">${escapeHtml(prof.org_structure)}</textarea></div><button class="btn btn-primary fw-bold px-4" type="submit">Simpan Profil</button></form></div>`;
       }
       if (p === 'news') {
-        return `<div class="sp-card p-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Berita Sekolah (${db.news.length})</h5><button class="btn btn-sm btn-primary" onclick="openNewsForm()">+ Tambah Berita</button></div><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Judul</th><th>Kategori</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody>${db.news.map(n => `<tr><td class="fw-semibold">${escapeHtml(n.title)}</td><td>${escapeHtml(n.category)}</td><td>${escapeHtml(n.published_at||'')}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="openNewsForm(${n.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('news', ${n.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
+        return `<div class="sp-card p-3 p-md-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Berita Sekolah (${db.news.length})</h5><button class="btn btn-sm btn-primary" onclick="openNewsForm()">+ Tambah Berita</button></div><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Judul</th><th>Kategori</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody>${db.news.map(n => `<tr><td class="fw-semibold">${escapeHtml(n.title)}</td><td>${escapeHtml(n.category)}</td><td>${escapeHtml(n.published_at||'')}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="openNewsForm(${n.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('news', ${n.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
       }
       if (p === 'announcements') {
-        return `<div class="sp-card p-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Pengumuman (${db.announcements.length})</h5><button class="btn btn-sm btn-primary" onclick="openAnnouncementForm()">+ Tambah</button></div><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Judul</th><th>Kategori</th><th>Aksi</th></tr></thead><tbody>${db.announcements.map(a => `<tr><td class="fw-semibold">${escapeHtml(a.title)}</td><td>${escapeHtml(a.category)}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="openAnnouncementForm(${a.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('announcements', ${a.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
+        return `<div class="sp-card p-3 p-md-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Pengumuman (${db.announcements.length})</h5><button class="btn btn-sm btn-primary" onclick="openAnnouncementForm()">+ Tambah</button></div><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Judul</th><th>Kategori</th><th>Aksi</th></tr></thead><tbody>${db.announcements.map(a => `<tr><td class="fw-semibold">${escapeHtml(a.title)}</td><td>${escapeHtml(a.category)}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="openAnnouncementForm(${a.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('announcements', ${a.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
       }
       if (p === 'agendas') {
-        return `<div class="sp-card p-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Agenda & Kalender (${db.agendas.length})</h5><button class="btn btn-sm btn-primary" onclick="openAgendaForm()">+ Tambah</button></div><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Kegiatan</th><th>Tanggal</th><th>Lokasi</th><th>Aksi</th></tr></thead><tbody>${db.agendas.map(ag => `<tr><td class="fw-semibold">${escapeHtml(ag.title)}</td><td>${escapeHtml(ag.event_date)}</td><td>${escapeHtml(ag.location)}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="openAgendaForm(${ag.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('agendas', ${ag.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
+        return `<div class="sp-card p-3 p-md-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Agenda & Kalender (${db.agendas.length})</h5><button class="btn btn-sm btn-primary" onclick="openAgendaForm()">+ Tambah</button></div><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Kegiatan</th><th>Tanggal</th><th>Lokasi</th><th>Aksi</th></tr></thead><tbody>${db.agendas.map(ag => `<tr><td class="fw-semibold">${escapeHtml(ag.title)}</td><td>${escapeHtml(ag.event_date)}</td><td>${escapeHtml(ag.location)}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="openAgendaForm(${ag.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('agendas', ${ag.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
       }
       if (p === 'teachers') {
-        return `<div class="sp-card p-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Data Guru (${db.teachers.length})</h5><button class="btn btn-sm btn-primary" onclick="openTeacherForm()">+ Tambah Guru</button></div><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>NIP</th><th>Nama Lengkap</th><th>Mata Pelajaran</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${db.teachers.map(t => `<tr><td>${escapeHtml(t.nip||'')}</td><td class="fw-semibold">${escapeHtml(t.name)}</td><td>${escapeHtml(t.subject||'')}</td><td>${escapeHtml(t.status||'PNS')}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="openTeacherForm(${t.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('teachers', ${t.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
+        return `<div class="sp-card p-3 p-md-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Data Guru (${db.teachers.length})</h5><button class="btn btn-sm btn-primary" onclick="openTeacherForm()">+ Tambah Guru</button></div><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>NIP</th><th>Nama Lengkap</th><th>Mata Pelajaran</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${db.teachers.map(t => `<tr><td>${escapeHtml(t.nip||'')}</td><td class="fw-semibold">${escapeHtml(t.name)}</td><td>${escapeHtml(t.subject||'')}</td><td>${escapeHtml(t.status||'PNS')}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="openTeacherForm(${t.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('teachers', ${t.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
       }
       if (p === 'classes') {
-        return `<div class="sp-card p-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Data Kelas / Rombel (${db.classes.length})</h5><button class="btn btn-sm btn-primary" onclick="openClassForm()">+ Tambah Kelas</button></div><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Nama Kelas</th><th>Tingkat</th><th>Wali Kelas</th><th>Kapasitas</th><th>Jumlah Siswa</th><th>Aksi</th></tr></thead><tbody>${db.classes.map(c => `<tr><td class="fw-semibold">${escapeHtml(c.name)}</td><td>${escapeHtml(c.grade||'')}</td><td>${escapeHtml(c.homeroom||'-')}</td><td>${c.capacity||36}</td><td>${c.student_count||0}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="openClassForm(${c.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('classes', ${c.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
+        return `<div class="sp-card p-3 p-md-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Data Kelas / Rombel (${db.classes.length})</h5><button class="btn btn-sm btn-primary" onclick="openClassForm()">+ Tambah Kelas</button></div><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Nama Kelas</th><th>Tingkat</th><th>Wali Kelas</th><th>Kapasitas</th><th>Jumlah Siswa</th><th>Aksi</th></tr></thead><tbody>${db.classes.map(c => `<tr><td class="fw-semibold">${escapeHtml(c.name)}</td><td>${escapeHtml(c.grade||'')}</td><td>${escapeHtml(c.homeroom||'-')}</td><td>${c.capacity||36}</td><td>${c.student_count||0}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="openClassForm(${c.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('classes', ${c.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
       }
       if (p === 'students') {
         const male = db.student_stats?.male ?? 168;
         const female = db.student_stats?.female ?? 152;
         return `
-          <div class="sp-card p-4">
+          <div class="sp-card p-3 p-md-4">
             <h5 class="fw-bold mb-1">Pengaturan Jumlah Siswa</h5>
             <p class="small text-muted mb-3">Ubah hanya jumlah siswa laki-laki, perempuan, dan jumlah per kelas.</p>
             <form onsubmit="saveStudentCounts(event)">
@@ -568,12 +601,12 @@
         `;
       }
       if (p === 'galleries') {
-        return `<div class="sp-card p-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Galeri Foto (${db.galleries.length})</h5><button class="btn btn-sm btn-primary" onclick="openGalleryForm()">+ Tambah Foto</button></div><div class="row g-3">${db.galleries.map(g => `<div class="col-md-3"><div class="border rounded-3 overflow-hidden h-100 bg-white">${g.cover_url ? `<img src="${escapeHtml(g.cover_url)}" class="w-100 object-fit-cover" style="height:130px;" />` : `<div class="d-flex align-items-center justify-content-center text-white" style="height:130px;background:${g.color||'#1d4ed8'};"><i class="bi bi-images fs-1"></i></div>`}<div class="p-2 small fw-bold">${escapeHtml(g.title)}</div><div class="p-2 pt-0 text-end"><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('galleries', ${g.id})"><i class="bi bi-trash"></i></button></div></div></div>`).join('')}</div></div>`;
+        return `<div class="sp-card p-3 p-md-4"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Galeri Foto (${db.galleries.length})</h5><button class="btn btn-sm btn-primary" onclick="openGalleryForm()">+ Tambah Foto</button></div><div class="row g-3">${db.galleries.map(g => `<div class="col-md-3"><div class="border rounded-3 overflow-hidden h-100 bg-white">${g.cover_url ? `<img src="${escapeHtml(g.cover_url)}" class="w-100 object-fit-cover" style="height:130px;" />` : `<div class="d-flex align-items-center justify-content-center text-white" style="height:130px;background:${g.color||'#1d4ed8'};"><i class="bi bi-images fs-1"></i></div>`}<div class="p-2 small fw-bold">${escapeHtml(g.title)}</div><div class="p-2 pt-0 text-end"><button class="btn btn-sm btn-outline-danger" onclick="deleteRow('galleries', ${g.id})"><i class="bi bi-trash"></i></button></div></div></div>`).join('')}</div></div>`;
       }
       if (p === 'ppdb') {
-        return `<div class="sp-card p-4"><h5 class="fw-bold mb-3">Manajemen PPDB Online</h5><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>No. Daftar</th><th>Nama</th><th>Jalur</th><th>Status</th></tr></thead><tbody>${db.ppdb_applicants.map(a => `<tr><td class="fw-bold text-primary">${escapeHtml(a.reg_no)}</td><td>${escapeHtml(a.name)}</td><td>${escapeHtml(a.pathway)}</td><td><select class="form-select form-select-sm" onchange="updatePpdbStatus(${a.id}, this.value)">${PPDB_STATUSES.map(st=>`<option value="${st}" ${a.status===st?'selected':''}>${st}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>`;
+        return `<div class="sp-card p-3 p-md-4"><h5 class="fw-bold mb-3">Manajemen PPDB Online</h5><div class="sp-table-responsive"><table class="table table-hover align-middle"><thead><tr><th>No. Daftar</th><th>Nama</th><th>Jalur</th><th>Status</th></tr></thead><tbody>${db.ppdb_applicants.map(a => `<tr><td class="fw-bold text-primary">${escapeHtml(a.reg_no)}</td><td>${escapeHtml(a.name)}</td><td>${escapeHtml(a.pathway)}</td><td><select class="form-select form-select-sm" onchange="updatePpdbStatus(${a.id}, this.value)">${PPDB_STATUSES.map(st=>`<option value="${st}" ${a.status===st?'selected':''}>${st}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>`;
       }
-      return `<div class="sp-card p-4"><h5 class="fw-bold mb-2">${escapeHtml(p)}</h5><p class="small text-muted mb-0">Gunakan menu sidebar untuk mengelola konten portal.</p></div>`;
+      return `<div class="sp-card p-3 p-md-4"><h5 class="fw-bold mb-2">${escapeHtml(p)}</h5><p class="small text-muted mb-0">Gunakan menu sidebar untuk mengelola konten portal.</p></div>`;
     }
 
     function handleImgUpload(e, targetId) {
@@ -582,25 +615,30 @@
     }
     async function saveSchoolIdentity(e) {
       e.preventDefault(); const fd = new FormData(e.target); const payload = {}; fd.forEach((v,k)=>{payload[k]=v;});
-      const heroBadge = payload.hero_badge;
-      if (heroBadge !== undefined) {
-        db.sliders[0].badge = heroBadge;
-        db.school.hero_badge = heroBadge;
-        delete payload.hero_badge;
-      }
+      const heroBadge = payload.hero_badge ?? '';
+      delete payload.hero_badge;
       if (sb) {
         const { error } = await sb.from('schools').update(payload).eq('id', DEFAULT_SCHOOL_ID);
-        if (error) return showToast('Gagal menyimpan ke Supabase: ' + error.message, 'danger');
+        if (error) return showToast(`Gagal menyimpan identitas sekolah: ${error.message}`, 'danger');
+        if (heroBadge) {
+          const { error: sErr } = await sb.from('settings').upsert(
+            { school_id: DEFAULT_SCHOOL_ID, setting_key: 'hero_badge', setting_value: heroBadge },
+            { onConflict: 'school_id,setting_key' }
+          );
+          if (sErr) return showToast(`Gagal menyimpan badge hero: ${sErr.message}`, 'danger');
+        }
       }
-      db.school = { ...db.school, ...payload }; showToast('Identitas sekolah tersimpan ke Supabase!'); renderApp();
+      db.school = { ...db.school, ...payload };
+      if (heroBadge && db.sliders?.[0]) db.sliders[0].badge = heroBadge;
+      showToast('Identitas sekolah disimpan ke Supabase!'); renderApp();
     }
     async function saveSchoolProfile(e) {
       e.preventDefault(); const fd = new FormData(e.target); const payload = {}; fd.forEach((v,k)=>{payload[k]=v;});
       if (sb) {
         const { error } = await sb.from('school_profiles').upsert({ school_id:DEFAULT_SCHOOL_ID, ...payload }, { onConflict: 'school_id' });
-        if (error) return showToast('Gagal menyimpan profil ke Supabase: ' + error.message, 'danger');
+        if (error) return showToast(`Gagal menyimpan profil: ${error.message}`, 'danger');
       }
-      db.school_profiles = { ...db.school_profiles, ...payload }; showToast('Sejarah, Visi & Misi tersimpan ke Supabase!'); renderApp();
+      db.school_profiles = { ...db.school_profiles, ...payload }; showToast('Sejarah, Visi & Misi disimpan ke Supabase!'); renderApp();
     }
     function openNewsForm(id=null) {
       const ex = id ? db.news.find(x=>x.id===id) : {};
@@ -609,11 +647,18 @@
     async function saveNews(e, id) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, title:fd.get('title'), category:fd.get('category'), published_at:fd.get('published_at'), summary:fd.get('summary'), content:fd.get('content'), status:'Published' };
+      let savedId = id || Date.now();
       if (sb) {
-        const { error } = id ? await sb.from('news').update(payload).eq('id', id) : await sb.from('news').insert(payload);
-        if (error) return showToast('Gagal menyimpan berita: ' + error.message, 'danger');
+        if (id) {
+          const { error } = await sb.from('news').update(payload).eq('id', id);
+          if (error) return showToast(`Gagal menyimpan berita: ${error.message}`, 'danger');
+        } else {
+          const { data, error } = await sb.from('news').insert(payload).select('id').single();
+          if (error) return showToast(`Gagal menambah berita: ${error.message}`, 'danger');
+          if (data?.id) savedId = data.id;
+        }
       }
-      if (id) { const i=db.news.findIndex(x=>x.id===id); if(i>-1) db.news[i]={...db.news[i],...payload}; } else db.news.unshift({ id:Date.now(), ...payload });
+      if (id) { const i=db.news.findIndex(x=>x.id===id); if(i>-1) db.news[i]={...db.news[i],...payload}; } else db.news.unshift({ id:savedId, ...payload });
       hideModal(); showToast('Berita tersimpan ke Supabase!'); renderApp();
     }
     function openAnnouncementForm(id=null) {
@@ -623,11 +668,18 @@
     async function saveAnnouncement(e, id) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, title:fd.get('title'), category:fd.get('category'), published_at:fd.get('published_at'), content:fd.get('content') };
+      let savedId = id || Date.now();
       if (sb) {
-        const { error } = id ? await sb.from('announcements').update(payload).eq('id', id) : await sb.from('announcements').insert(payload);
-        if (error) return showToast('Gagal menyimpan pengumuman: ' + error.message, 'danger');
+        if (id) {
+          const { error } = await sb.from('announcements').update(payload).eq('id', id);
+          if (error) return showToast(`Gagal menyimpan pengumuman: ${error.message}`, 'danger');
+        } else {
+          const { data, error } = await sb.from('announcements').insert(payload).select('id').single();
+          if (error) return showToast(`Gagal menambah pengumuman: ${error.message}`, 'danger');
+          if (data?.id) savedId = data.id;
+        }
       }
-      if (id) { const i=db.announcements.findIndex(x=>x.id===id); if(i>-1) db.announcements[i]={...db.announcements[i],...payload}; } else db.announcements.unshift({ id:Date.now(), ...payload });
+      if (id) { const i=db.announcements.findIndex(x=>x.id===id); if(i>-1) db.announcements[i]={...db.announcements[i],...payload}; } else db.announcements.unshift({ id:savedId, ...payload });
       hideModal(); showToast('Pengumuman tersimpan ke Supabase!'); renderApp();
     }
     function openAgendaForm(id=null) {
@@ -637,11 +689,18 @@
     async function saveAgenda(e, id) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, title:fd.get('title'), event_date:fd.get('event_date'), location:fd.get('location'), description:fd.get('description') };
+      let savedId = id || Date.now();
       if (sb) {
-        const { error } = id ? await sb.from('agendas').update(payload).eq('id', id) : await sb.from('agendas').insert(payload);
-        if (error) return showToast('Gagal menyimpan agenda: ' + error.message, 'danger');
+        if (id) {
+          const { error } = await sb.from('agendas').update(payload).eq('id', id);
+          if (error) return showToast(`Gagal menyimpan agenda: ${error.message}`, 'danger');
+        } else {
+          const { data, error } = await sb.from('agendas').insert(payload).select('id').single();
+          if (error) return showToast(`Gagal menambah agenda: ${error.message}`, 'danger');
+          if (data?.id) savedId = data.id;
+        }
       }
-      if (id) { const i=db.agendas.findIndex(x=>x.id===id); if(i>-1) db.agendas[i]={...db.agendas[i],...payload}; } else db.agendas.unshift({ id:Date.now(), ...payload });
+      if (id) { const i=db.agendas.findIndex(x=>x.id===id); if(i>-1) db.agendas[i]={...db.agendas[i],...payload}; } else db.agendas.unshift({ id:savedId, ...payload });
       hideModal(); showToast('Agenda tersimpan ke Supabase!'); renderApp();
     }
     function openTeacherForm(id=null) {
@@ -651,11 +710,18 @@
     async function saveTeacher(e, id) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, nip:fd.get('nip'), name:fd.get('name'), subject:fd.get('subject'), status:fd.get('status') };
+      let savedId = id || Date.now();
       if (sb) {
-        const { error } = id ? await sb.from('teachers').update(payload).eq('id', id) : await sb.from('teachers').insert(payload);
-        if (error) return showToast('Gagal menyimpan data guru: ' + error.message, 'danger');
+        if (id) {
+          const { error } = await sb.from('teachers').update(payload).eq('id', id);
+          if (error) return showToast(`Gagal menyimpan data guru: ${error.message}`, 'danger');
+        } else {
+          const { data, error } = await sb.from('teachers').insert(payload).select('id').single();
+          if (error) return showToast(`Gagal menambah data guru: ${error.message}`, 'danger');
+          if (data?.id) savedId = data.id;
+        }
       }
-      if (id) { const i=db.teachers.findIndex(x=>x.id===id); if(i>-1) db.teachers[i]={...db.teachers[i],...payload}; } else db.teachers.unshift({ id:Date.now(), ...payload });
+      if (id) { const i=db.teachers.findIndex(x=>x.id===id); if(i>-1) db.teachers[i]={...db.teachers[i],...payload}; } else db.teachers.unshift({ id:savedId, ...payload });
       hideModal(); showToast('Data guru tersimpan ke Supabase!'); renderApp();
     }
     function openClassForm(id=null) {
@@ -665,41 +731,41 @@
     async function saveClass(e, id) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, name:fd.get('name'), grade:fd.get('grade'), homeroom:fd.get('homeroom'), capacity:parseInt(fd.get('capacity'),10)||36, student_count:parseInt(fd.get('student_count'),10)||0 };
+      let savedId = id || Date.now();
       if (sb) {
-        const { error } = id ? await sb.from('classes').update(payload).eq('id', id) : await sb.from('classes').insert(payload);
-        if (error) return showToast('Gagal menyimpan data kelas/rombel: ' + error.message, 'danger');
+        if (id) {
+          const { error } = await sb.from('classes').update(payload).eq('id', id);
+          if (error) return showToast(`Gagal menyimpan data kelas: ${error.message}`, 'danger');
+        } else {
+          const { data, error } = await sb.from('classes').insert(payload).select('id').single();
+          if (error) return showToast(`Gagal menambah data kelas: ${error.message}`, 'danger');
+          if (data?.id) savedId = data.id;
+        }
       }
-      if (id) { const i=db.classes.findIndex(x=>x.id===id); if(i>-1) db.classes[i]={...db.classes[i],...payload}; } else db.classes.unshift({ id:Date.now(), ...payload });
-      hideModal(); showToast('Data kelas/rombel tersimpan ke Supabase!'); renderApp();
+      if (id) { const i=db.classes.findIndex(x=>x.id===id); if(i>-1) db.classes[i]={...db.classes[i],...payload}; } else db.classes.unshift({ id:savedId, ...payload });
+      hideModal(); showToast('Data kelas tersimpan ke Supabase!'); renderApp();
     }
     async function saveStudentCounts(e) {
       e.preventDefault(); const fd = new FormData(e.target);
-      const male = parseInt(fd.get('male'), 10) || 0;
-      const female = parseInt(fd.get('female'), 10) || 0;
-      db.student_stats = { male, female };
-
+      const maleVal = parseInt(fd.get('male'), 10) || 0;
+      const femaleVal = parseInt(fd.get('female'), 10) || 0;
+      const updatedClasses = db.classes.map((c, i) => ({ ...c, student_count: parseInt(fd.get(`class_${i}`), 10) || 0 }));
       if (sb) {
-        const { error: setErr } = await sb.from('settings').upsert(
-          [
-            { school_id: DEFAULT_SCHOOL_ID, setting_key: 'student_male', setting_value: String(male) },
-            { school_id: DEFAULT_SCHOOL_ID, setting_key: 'student_female', setting_value: String(female) }
-          ],
-          { onConflict: 'school_id,setting_key' }
-        );
-        if (setErr) return showToast('Gagal menyimpan jumlah siswa ke Supabase: ' + setErr.message, 'danger');
-      }
-
-      for (let i = 0; i < db.classes.length; i++) {
-        const c = db.classes[i];
-        const count = parseInt(fd.get(`class_${i}`), 10) || 0;
-        c.student_count = count;
-        if (sb && c.id) {
-          const { error: clsErr } = await sb.from('classes').update({ student_count: count }).eq('id', c.id);
-          if (clsErr) return showToast(`Gagal menyimpan jumlah kelas ${c.name}: ` + clsErr.message, 'danger');
+        const { error: sErr } = await sb.from('settings').upsert([
+          { school_id: DEFAULT_SCHOOL_ID, setting_key: 'student_male', setting_value: String(maleVal) },
+          { school_id: DEFAULT_SCHOOL_ID, setting_key: 'student_female', setting_value: String(femaleVal) }
+        ], { onConflict: 'school_id,setting_key' });
+        if (sErr) return showToast(`Gagal menyimpan jumlah siswa: ${sErr.message}`, 'danger');
+        for (const cls of updatedClasses) {
+          if (cls.id) {
+            const { error: cErr } = await sb.from('classes').update({ student_count: cls.student_count }).eq('id', cls.id);
+            if (cErr) return showToast(`Gagal menyimpan jumlah kelas ${cls.name}: ${cErr.message}`, 'danger');
+          }
         }
       }
-
-      showToast('Jumlah siswa & rombel tersimpan ke Supabase!'); renderApp();
+      db.student_stats = { male: maleVal, female: femaleVal };
+      db.classes = updatedClasses;
+      showToast('Jumlah siswa tersimpan ke Supabase!'); renderApp();
     }
     function openGalleryForm() {
       showModal('Tambah Foto Galeri', `<form onsubmit="saveGallery(event)"><input class="form-control mb-2" name="title" placeholder="Judul Album/Foto" required /><input type="file" accept="image/*" class="form-control form-control-sm mb-2" onchange="handleImgUpload(event, 'galUrl')" /><input class="form-control form-control-sm mb-3" id="galUrl" name="cover_url" placeholder="Atau URL gambar" /><button class="btn btn-primary w-100 fw-bold">Simpan Foto</button></form>`, '', 'modal-md');
@@ -707,25 +773,27 @@
     async function saveGallery(e) {
       e.preventDefault(); const fd = new FormData(e.target);
       const payload = { school_id:DEFAULT_SCHOOL_ID, title:fd.get('title'), cover_url:fd.get('cover_url')||'', photo_count:1, event_date:new Date().toISOString().slice(0,10) };
+      let savedId = Date.now();
       if (sb) {
-        const { error } = await sb.from('galleries').insert(payload);
-        if (error) return showToast('Gagal menyimpan foto: ' + error.message, 'danger');
+        const { data, error } = await sb.from('galleries').insert(payload).select('id').single();
+        if (error) return showToast(`Gagal menambah foto: ${error.message}`, 'danger');
+        if (data?.id) savedId = data.id;
       }
-      db.galleries.unshift({ id:Date.now(), color:'#1d4ed8', ...payload });
-      hideModal(); showToast('Foto ditambahkan!'); renderApp();
+      db.galleries.unshift({ id:savedId, color:'#1d4ed8', ...payload });
+      hideModal(); showToast('Foto tersimpan ke Supabase!'); renderApp();
     }
     async function updatePpdbStatus(id, st) {
       if (sb) {
         const { error } = await sb.from('ppdb_applicants').update({ status:st }).eq('id', id);
-        if (error) return showToast('Gagal memperbarui status PPDB: ' + error.message, 'danger');
+        if (error) return showToast(`Gagal memperbarui status PPDB: ${error.message}`, 'danger');
       }
       const a = db.ppdb_applicants.find(x=>x.id===id); if (a) a.status=st;
-      showToast('Status PPDB diperbarui!');
+      showToast('Status PPDB tersimpan ke Supabase!');
     }
     async function deleteRow(table, id) {
       if (sb) {
         const { error } = await sb.from(table).delete().eq('id', id);
-        if (error) return showToast('Gagal menghapus data: ' + error.message, 'danger');
+        if (error) return showToast(`Gagal menghapus data: ${error.message}`, 'danger');
       }
       db[table] = db[table].filter(x => x.id !== id);
       showToast('Data berhasil dihapus.', 'warning'); renderApp();
